@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Overview of student management</p>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>Total Students</h3>
+        <p class="stat-number">{{ total_students }}</p>
+    </div>
+</div>
+
+<div class="recent-students">
+    <h2>Recently Added Students</h2>
+    {% if recent_students %}
+        <div class="student-list">
+            {% for student in recent_students %}
+            <div class="student-card">
+                <h4>{{ student.name }}</h4>
+                <p>ID: {{ student.student_id }}</p>
+                <p>Course: {{ student.course }}</p>
+                <p>Semester: {{ student.semester }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No students found. <a href="{{ url_for('add_student') }}">Add your first student</a></p>
+    {% endif %}
+</div>
+{% endblock %}

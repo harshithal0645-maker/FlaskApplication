@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Student Management System</h1>
+        <p>Simple and efficient way to manage student records</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View Dashboard</a>
+            <a href="{{ url_for('students') }}" class="btn btn-secondary">Manage Students</a>
+        </div>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>📊 Easy Tracking</h3>
+        <p>Track student information and progress</p>
+    </div>
+    <div class="feature-card">
+        <h3>👥 Student Management</h3>
+        <p>Add, view, and manage student records</p>
+    </div>
+    <div class="feature-card">
+        <h3>🎯 Simple Interface</h3>
+        <p>User-friendly and easy to navigate</p>
+    </div>
+</div>
+{% endblock %}
